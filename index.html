@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST Calculator</title>
+   <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><body>
+</head>
+<body>
+
+  <div class="receipt">
+    <div class="perf perf--top"></div>
+
+    <div class="body-pad">
+      <div class="masthead">
+        <p class="masthead__title">GST CALCULATOR</p>
+        <p class="masthead__tag">TAX INVOICE HELPER</p>
+      </div>
+
+      <hr class="dash">
+
+      <div class="field">
+        <span class="field__label" id="amountLabel">Amount before GST</span>
+        <div class="amount-row">
+          <span class="amount-row__sym">₹</span>
+          <input type="number" inputmode="decimal" id="amountInput" placeholder="0.00" min="0" step="0.01">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field__label">Calculation</span>
+        <div class="seg" role="group" aria-label="Calculation mode">
+          <button type="button" id="modeAdd" aria-pressed="true">Add GST</button>
+          <button type="button" id="modeRemove" aria-pressed="false">Remove GST</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field__label">GST Rate</span>
+        <div class="chips" role="group" aria-label="GST rate">
+          <button type="button" class="chip" data-rate="5" aria-pressed="false">5%</button>
+          <button type="button" class="chip" data-rate="12" aria-pressed="false">12%</button>
+          <button type="button" class="chip" data-rate="18" aria-pressed="true">18%</button>
+          <button type="button" class="chip" data-rate="28" aria-pressed="false">28%</button>
+        </div>
+        <div class="custom-rate">
+          <label for="customRate">Custom:</label>
+          <input type="number" id="customRate" min="0" step="0.1" placeholder="—">
+          <span>%</span>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:6px;">
+        <span class="field__label">Supply Type</span>
+        <div class="seg" role="group" aria-label="Supply type">
+          <button type="button" id="typeIntra" aria-pressed="true">Intra-state</button>
+          <button type="button" id="typeInter" aria-pressed="false">Inter-state</button>
+        </div>
+      </div>
+
+      <hr class="dash">
+
+      <div class="ledger-row">
+        <span class="ledger-row__label">Base Amount</span>
+        <span class="ledger-row__value" id="outBase">₹ 0.00</span>
+      </div>
+      <div id="splitRows"></div>
+
+      <div class="total-wrap">
+        <div class="stamp" id="stamp">VERIFIED<br>TOTAL</div>
+        <span class="total-label">Total</span>
+        <span class="total-value" id="outTotal">₹ 0.00</span>
+      </div>
+
+      <p class="footer-note">Standard slabs shown: 5% · 12% · 18% · 28%.<br>For estimation only — confirm with current GST notifications.</p>
+
+      <hr class="dash">
+
+      <p class="credit-line">Built by <strong>Jay Singh Chouhan</strong><br>jaysinghcouhan@gmail.com</p>
+
+      <a class="built-for-btn" href="https://digitalheroesco.com" target="_blank" rel="noopener">Built for Digital Heroes</a>
+
+      <div class="barcode" id="barcode"></div>
+    </div>
+
+    <div class="perf perf--bottom"></div>
+  </div>
+  </body>
+      <script src="script.js"></script>
+</html>
